@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海洋動物大挑戰｜海洋動物的認知</title>
+
+<style>
+:root{
+  --ocean-dark:#023047;
+  --ocean-blue:#219ebc;
+  --ocean-light:#8ecae6;
+  --sand:#ffddd2;
+  --coral:#ff6b6b;
+  --seaweed:#2ec4b6;
+  --gold:#ffd166;
+  --white:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:"Noto Sans TC",sans-serif;
+  background:linear-gradient(to bottom,#012a4a,#01497c,#2a6f97);
+  min-height:100vh;
+  color:var(--white);
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,.15),transparent 10%),
+    radial-gradient(circle at 80% 40%,rgba(255,255,255,.12),transparent 12%),
+    radial-gradient(circle at 30% 70%,rgba(255,255,255,.08),transparent 10%);
+  animation:floatBubbles 12s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatBubbles{
+  from{transform:translateY(0);}
+  to{transform:translateY(-30px);}
+}
+
+.container{
+  width:min(1100px,92%);
+  margin:auto;
+  padding:30px 0 80px;
+}
+
+header{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.title{
+  font-size:clamp(2.2rem,6vw,4.5rem);
+  font-weight:900;
+  color:#fff;
+  text-shadow:0 0 20px rgba(255,255,255,.4);
+}
+
+.subtitle{
+  margin-top:12px;
+  color:var(--ocean-light);
+  font-size:1.2rem;
+  letter-spacing:2px;
+}
+
+.style-desc{
+  margin-top:16px;
+  background:rgba(255,255,255,.08);
+  padding:16px;
+  border-radius:18px;
+  line-height:1.8;
+}
+
+.panel{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);
+  border-radius:28px;
+  padding:25px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+
+.top-bar{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:24px;
+}
+
+.info-card{
+  background:rgba(255,255,255,.1);
+  border-radius:22px;
+  padding:20px;
+  text-align:center;
+}
+
+.info-label{
+  color:var(--ocean-light);
+  margin-bottom:8px;
+}
+
+.info-value{
+  font-size:1.9rem;
+  font-weight:900;
+}
+
+.progress-wrap{
+  margin-bottom:24px;
+}
+
+.progress-bar{
+  width:100%;
+  height:18px;
+  background:rgba(255,255,255,.15);
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.progress{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--seaweed),var(--gold));
+  transition:.4s;
+}
+
+.question-card{
+  background:rgba(255,255,255,.09);
+  border-radius:26px;
+  padding:30px;
+  animation:fadeIn .5s;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.question-number{
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+.question{
+  font-size:clamp(1.3rem,3vw,2rem);
+  font-weight:800;
+  line-height:1.7;
+  margin-bottom:26px;
+}
+
+.options{
+  display:grid;
+  gap:16px;
+}
+
+.option-btn{
+  border:none;
+  cursor:pointer;
+  padding:18px 20px;
+  border-radius:18px;
+  font-size:1.1rem;
+  font-weight:700;
+  color:#fff;
+  background:linear-gradient(135deg,#1b4965,#5fa8d3);
+  transition:.25s;
+  text-align:left;
+}
+
+.option-btn:hover{
+  transform:translateY(-2px) scale(1.01);
+}
+
+.option-btn.correct{
+  background:linear-gradient(135deg,#06d6a0,#2ec4b6);
+}
+
+.option-btn.wrong{
+  background:linear-gradient(135deg,#ef476f,#ff6b6b);
+}
+
+.option-btn.locked{
+  pointer-events:none;
+}
+
+.explain{
+  display:none;
+  margin-top:24px;
+  background:rgba(0,0,0,.25);
+  border-left:6px solid var(--gold);
+  border-radius:16px;
+  padding:20px;
+  line-height:1.8;
+}
+
+.explain.show{
+  display:block;
+}
+
+.next-area{
+  text-align:center;
+  margin-top:28px;
+}
+
+.next-btn,.restart-btn{
+  border:none;
+  cursor:pointer;
+  padding:16px 34px;
+  border-radius:999px;
+  font-size:1.1rem;
+  font-weight:900;
+  color:#012a4a;
+  background:linear-gradient(135deg,var(--gold),#ffe29a);
+}
+
+.result{
+  display:none;
+  text-align:center;
+  padding:50px 20px;
+}
+
+.result.show{
+  display:block;
+}
+
+.final-score{
+  font-size:4rem;
+  font-weight:900;
+  color:var(--gold);
+  margin:20px 0;
+}
+
+.comment{
+  font-size:1.3rem;
+  line-height:1.8;
+  margin-bottom:28px;
+}
+
+@media(max-width:768px){
+
+  .top-bar{
+    grid-template-columns:1fr;
+  }
+
+  .question-card{
+    padding:22px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="title">🌊 海洋動物大挑戰 🐋</div>
+  <div class="subtitle">海洋動物的認知</div>
+
+  <div class="style-desc">
+    宮崎駿動畫風格 × 海洋奇幻探險風格。<br>
+    採用大海藍、珊瑚紅、海草綠與金黃色泡泡光感，
+    讓學生像在深海冒險中學習海洋生物知識。
+  </div>
+</header>
+
+<div class="panel">
+
+<div class="top-bar">
+
+<div class="info-card">
+  <div class="info-label">目前分數</div>
+  <div class="info-value" id="score">0</div>
+</div>
+
+<div class="info-card">
+  <div class="info-label">挑戰進度</div>
+  <div class="info-value" id="progressText">1 / 15</div>
+</div>
+
+<div class="info-card">
+  <div class="info-label">難度</div>
+  <div class="info-value" id="difficulty">基礎</div>
+</div>
+
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar">
+    <div class="progress" id="progressBar"></div>
+  </div>
+</div>
+
+<div id="quizArea">
+
+<div class="question-card">
+
+<div class="question-number" id="questionNumber"></div>
+
+<div class="question" id="questionText"></div>
+
+<div class="options" id="options"></div>
+
+<div class="explain" id="explain"></div>
+
+<div class="next-area">
+  <button class="next-btn" id="nextBtn" style="display:none;">
+    下一題 →
+  </button>
+</div>
+
+</div>
+</div>
+
+<div class="result" id="resultArea">
+
+<h2>🏆 海洋探險完成！</h2>
+
+<div class="final-score" id="finalScore"></div>
+
+<div class="comment" id="finalComment"></div>
+
+<button class="restart-btn" onclick="startGame()">
+🔄 重新挑戰
+</button>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* =========================================================
+   若要更換題目，只需修改此處陣列即可
+   o 第 0 個選項固定為正確答案
+   a 固定為 0
+========================================================= */
+
+// ================= 基礎題庫（35題） =================
+const easyQuestions = [
+
+{
+q:"海豚屬於哪一類動物？",
+o:["哺乳類","魚類","爬蟲類"],
+a:0,
+e:"海豚會哺乳幼兒，因此屬於哺乳類。"
+},
+
+{
+q:"哪種海洋動物有八隻腳？",
+o:["章魚","海豚","海龜"],
+a:0,
+e:"章魚有八條腕足，非常靈活。"
+},
+
+{
+q:"章魚通常吃哪種生物？",
+o:["小魚與甲殼類","海草","珊瑚"],
+a:0,
+e:"章魚是肉食性動物，常吃小魚、蝦子與螃蟹。"
+},
+
+{
+q:"海星通常有幾隻腕？",
+o:["5隻","2隻","10隻"],
+a:0,
+e:"大部分海星有五隻腕。"
+},
+
+{
+q:"鯨魚需要浮上海面做什麼？",
+o:["呼吸空氣","找食物","睡覺"],
+a:0,
+e:"鯨魚是哺乳類，需要用肺呼吸。"
+},
+
+{
+q:"哪種海洋動物有硬殼保護自己？",
+o:["海龜","水母","海豚"],
+a:0,
+e:"海龜有堅硬龜殼保護身體。"
+},
+
+{
+q:"小丑魚常住在哪裡？",
+o:["海葵裡","沙灘上","珊瑚外"],
+a:0,
+e:"小丑魚與海葵共生。"
+},
+
+{
+q:"哪種動物會噴墨汁保護自己？",
+o:["烏賊","鯨魚","海豹"],
+a:0,
+e:"烏賊會噴墨汁干擾敵人。"
+},
+
+{
+q:"海馬的外型最像哪種動物？",
+o:["馬","狗","鹿"],
+a:0,
+e:"海馬因頭部像馬而得名。"
+},
+
+{
+q:"水母的身體主要成分是？",
+o:["水","骨頭","毛髮"],
+a:0,
+e:"水母大部分是水。"
+},
+
+{
+q:"哪種海洋動物最巨大？",
+o:["藍鯨","海豚","企鵝"],
+a:0,
+e:"藍鯨是世界最大的動物。"
+},
+
+{
+q:"企鵝最擅長做什麼？",
+o:["游泳","飛行","爬樹"],
+a:0,
+e:"企鵝非常會游泳。"
+},
+
+{
+q:"哪種海洋生物有鉗子？",
+o:["螃蟹","海星","水母"],
+a:0,
+e:"螃蟹有大鉗子。"
+},
+
+{
+q:"珊瑚礁通常在哪種海域較多？",
+o:["溫暖海域","冰冷海域","淡水湖"],
+a:0,
+e:"珊瑚喜歡溫暖海域。"
+},
+
+{
+q:"海豚如何互相溝通？",
+o:["聲音","畫圖","跳舞"],
+a:0,
+e:"海豚會發出聲音溝通。"
+},
+
+{
+q:"哪種動物背上有尖刺？",
+o:["海膽","海豹","章魚"],
+a:0,
+e:"海膽利用尖刺保護自己。"
+},
+
+{
+q:"哪種海洋動物會夾珍珠？",
+o:["貝類","鯨魚","海豚"],
+a:0,
+e:"珍珠通常在貝類體內形成。"
+},
+
+{
+q:"海豹主要生活在哪裡？",
+o:["海邊","森林","沙漠"],
+a:0,
+e:"海豹多生活在海邊。"
+},
+
+{
+q:"哪種魚身上有毒刺？",
+o:["魟魚","海豚","鯨魚"],
+a:0,
+e:"部分魟魚尾巴有毒刺。"
+},
+
+{
+q:"海洋中最大的魚類是？",
+o:["鯨鯊","藍鯨","海豚"],
+a:0,
+e:"鯨鯊是最大的魚類。"
+},
+
+{
+q:"海龜用什麼方式移動？",
+o:["划水","飛翔","跳躍"],
+a:0,
+e:"海龜利用鰭狀肢划水。"
+},
+
+{
+q:"哪種動物會發光？",
+o:["深海魚","海龜","企鵝"],
+a:0,
+e:"部分深海魚會生物發光。"
+},
+
+{
+q:"海獅最像哪種動物？",
+o:["海豹","章魚","螃蟹"],
+a:0,
+e:"海獅與海豹同屬鰭足類。"
+},
+
+{
+q:"哪種海洋動物沒有骨頭？",
+o:["水母","海豚","海龜"],
+a:0,
+e:"水母身體柔軟沒有骨頭。"
+},
+
+{
+q:"海豚寶寶喝什麼長大？",
+o:["母乳","海水","海草"],
+a:0,
+e:"海豚是哺乳類。"
+},
+
+{
+q:"哪種海洋動物有吸盤？",
+o:["章魚","海龜","鯨魚"],
+a:0,
+e:"章魚腕足上有吸盤。"
+},
+
+{
+q:"哪種海洋動物會集體游動？",
+o:["沙丁魚","海龜","海豹"],
+a:0,
+e:"沙丁魚常形成魚群。"
+},
+
+{
+q:"海草主要生長在哪裡？",
+o:["淺海","沙漠","高山"],
+a:0,
+e:"海草需要陽光。"
+},
+
+{
+q:"哪種海洋生物像雨傘？",
+o:["水母","海馬","海星"],
+a:0,
+e:"水母外型像透明雨傘。"
+},
+
+{
+q:"海洋中的章魚擅長什麼？",
+o:["變色偽裝","飛行","唱歌"],
+a:0,
+e:"章魚能快速變色。"
+},
+
+{
+q:"哪種動物有硬硬的外殼？",
+o:["龍蝦","海豚","水母"],
+a:0,
+e:"龍蝦有堅硬甲殼。"
+},
+
+{
+q:"哪種海洋動物有長牙？",
+o:["海象","海龜","海豹"],
+a:0,
+e:"海象有長牙。"
+},
+
+{
+q:"哪種動物會用殼換家？",
+o:["寄居蟹","章魚","海豹"],
+a:0,
+e:"寄居蟹會換殼。"
+},
+
+{
+q:"哪種海洋生物會形成珊瑚礁？",
+o:["珊瑚蟲","鯨魚","海豹"],
+a:0,
+e:"珊瑚礁由珊瑚蟲形成。"
+},
+
+{
+q:"海洋中的食物鏈最底層通常是？",
+o:["浮游生物","鯨魚","海龜"],
+a:0,
+e:"浮游生物是許多海洋生物的食物來源。"
+}
+
+];
+
+// ================= 進階題庫（15題） =================
+const hardQuestions = [
+
+{
+q:"藍鯨每天可能需要吃大量哪種生物？",
+o:["磷蝦","章魚","海草"],
+a:0,
+e:"藍鯨主要吃磷蝦。"
+},
+
+{
+q:"海豚利用什麼能力尋找物體？",
+o:["回聲定位","夜視","嗅覺"],
+a:0,
+e:"海豚會利用聲波反射定位。"
+},
+
+{
+q:"哪種海洋動物擁有三顆心臟？",
+o:["章魚","海龜","海豹"],
+a:0,
+e:"章魚有三顆心臟。"
+},
+
+{
+q:"深海魚發光主要用途之一是？",
+o:["吸引獵物","烤食物","發電"],
+a:0,
+e:"生物發光能吸引獵物。"
+},
+
+{
+q:"珊瑚白化主要與什麼有關？",
+o:["海水升溫","暴風雪","森林火災"],
+a:0,
+e:"海水溫度升高可能造成白化。"
+},
+
+{
+q:"鯨魚唱歌通常有什麼目的？",
+o:["溝通","煮食物","照明"],
+a:0,
+e:"鯨魚會利用歌聲溝通。"
+},
+
+{
+q:"海龜通常靠什麼辨認方向？",
+o:["地球磁場","月亮","樹木"],
+a:0,
+e:"海龜能感應地球磁場。"
+},
+
+{
+q:"章魚變色是靠什麼器官？",
+o:["色素細胞","羽毛","鱗片"],
+a:0,
+e:"章魚皮膚有色素細胞。"
+},
+
+{
+q:"鯊魚對哪種感覺最敏銳？",
+o:["血液氣味","甜味","花香"],
+a:0,
+e:"鯊魚對血液非常敏感。"
+},
+
+{
+q:"哪種海洋生物能再生失去的腕？",
+o:["海星","企鵝","海豹"],
+a:0,
+e:"海星可以再生腕。"
+},
+
+{
+q:"海洋中的浮游植物有什麼重要作用？",
+o:["製造氧氣","製造塑膠","發電"],
+a:0,
+e:"浮游植物提供大量氧氣。"
+},
+
+{
+q:"哪種海洋動物被稱為海洋清道夫？",
+o:["螃蟹","海豚","水母"],
+a:0,
+e:"螃蟹會吃腐肉。"
+},
+
+{
+q:"海獺睡覺時常會怎麼做？",
+o:["牽著彼此","躲進沙裡","倒立"],
+a:0,
+e:"海獺會互相牽手避免漂散。"
+},
+
+{
+q:"鯨鯊主要吃什麼？",
+o:["浮游生物","海豹","企鵝"],
+a:0,
+e:"鯨鯊主要吃小型浮游生物。"
+},
+
+{
+q:"海洋垃圾對海洋動物最大的危害之一是？",
+o:["誤食塑膠","太多氧氣","水變甜"],
+a:0,
+e:"塑膠垃圾容易被誤食。"
+}
+
+];
+
+let quizQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+function shuffleArray(arr){
+  return [...arr].sort(()=>Math.random()-0.5);
+}
+
+function buildQuiz(){
+
+  const easy = shuffleArray(easyQuestions).slice(0,10);
+  const hard = shuffleArray(hardQuestions).slice(0,5);
+
+  quizQuestions = [...easy,...hard];
+
+  quizQuestions = quizQuestions.map(q=>{
+
+    const options = q.o.map((text,index)=>({
+      text,
+      isCorrect:index===q.a
+    }));
+
+    const shuffled = shuffleArray(options);
+
+    return {
+      ...q,
+      shuffledOptions:shuffled
+    };
+
+  });
+
+}
+
+function startGame(){
+
+  buildQuiz();
+
+  currentIndex = 0;
+  score = 0;
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("resultArea").classList.remove("show");
+  document.getElementById("quizArea").style.display="block";
+
+  renderQuestion();
+}
+
+function renderQuestion(){
+
+  answered = false;
+
+  const q = quizQuestions[currentIndex];
+
+  document.getElementById("questionNumber").textContent =
+    `第 ${currentIndex+1} 題`;
+
+  document.getElementById("questionText").textContent =
+    q.q;
+
+  document.getElementById("progressText").textContent =
+    `${currentIndex+1} / 15`;
+
+  document.getElementById("difficulty").textContent =
+    currentIndex<10 ? "基礎" : "進階";
+
+  document.getElementById("progressBar").style.width =
+    `${(currentIndex/15)*100}%`;
+
+  const optionsDiv =
+    document.getElementById("options");
+
+  optionsDiv.innerHTML="";
+
+  q.shuffledOptions.forEach((opt,index)=>{
+
+    const btn=document.createElement("button");
+
+    btn.className="option-btn";
+
+    btn.innerHTML=
+      `<b>${["A","B","C"][index]}.</b> ${opt.text}`;
+
+    btn.onclick=()=>selectAnswer(btn,opt,q);
+
+    optionsDiv.appendChild(btn);
+
+  });
+
+  document.getElementById("explain").classList.remove("show");
+
+  document.getElementById("nextBtn").style.display="none";
+
+}
+
+function selectAnswer(btn,opt,q){
+
+  if(answered) return;
+
+  answered = true;
+
+  const buttons =
+    document.querySelectorAll(".option-btn");
+
+  buttons.forEach((b,index)=>{
+
+    b.classList.add("locked");
+
+    if(q.shuffledOptions[index].isCorrect){
+      b.classList.add("correct");
+    }
+
+  });
+
+  if(opt.isCorrect){
+
+    score += 10;
+
+  }else{
+
+    btn.classList.add("wrong");
+  }
+
+  document.getElementById("score").textContent = score;
+
+  const correctIndex =
+    q.shuffledOptions.findIndex(o=>o.isCorrect);
+
+  const correctLetter =
+    ["A","B","C"][correctIndex];
+
+  const correctText =
+    q.shuffledOptions[correctIndex].text;
+
+  const explain =
+    document.getElementById("explain");
+
+  explain.innerHTML=`
+    <h3 style="color:var(--gold);margin-bottom:10px;">
+      📘 解答說明
+    </h3>
+
+    <p>
+      正確答案：
+      <b>${correctLetter}. ${correctText}</b>
+    </p>
+
+    <br>
+
+    <p>${q.e}</p>
+  `;
+
+  explain.classList.add("show");
+
+  const nextBtn =
+    document.getElementById("nextBtn");
+
+  nextBtn.style.display="inline-block";
+
+  nextBtn.textContent =
+    currentIndex===14 ? "查看成績" : "下一題 →";
+
+}
+
+document.getElementById("nextBtn").onclick=()=>{
+
+  currentIndex++;
+
+  if(currentIndex>=15){
+
+    showResult();
+
+  }else{
+
+    renderQuestion();
+
+  }
+
+};
+
+function showResult(){
+
+  document.getElementById("quizArea").style.display="none";
+
+  document.getElementById("resultArea").classList.add("show");
+
+  document.getElementById("finalScore").textContent =
+    `${score} 分`;
+
+  let comment="";
+
+  if(score>=130){
+
+    comment="完美破案！你已經掌握大部分觀念。";
+
+  }else if(score>=90){
+
+    comment="表現不錯！再複習幾個觀念，就能更穩。";
+
+  }else{
+
+    comment="線索還有點混亂，重新挑戰一次，下一輪就能抓到關鍵重點。";
+  }
+
+  document.getElementById("finalComment").textContent =
+    comment;
+
+  document.getElementById("progressBar").style.width="100%";
+
+}
+
+startGame();
+
+</script>
+
+</body>
+</html>
